@@ -1,0 +1,15 @@
+{{ define "main" }}
+  {{ partial "page-header.html" . }}
+  {{ partial "portfolio-content.html" . }}
+  {{ with .RegularPages }}
+    <section class="container pb-14">
+      <ul class="mx-auto max-w-3xl space-y-3">
+        {{ range . }}
+          <li>
+            <a class="text-text-dark underline dark:text-darkmode-text-dark" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+          </li>
+        {{ end }}
+      </ul>
+    </section>
+  {{ end }}
+{{ end }}

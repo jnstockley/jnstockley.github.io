@@ -11,3 +11,10 @@ hugo.linux
 
 # Temporary lock file while building
 /.hugo_build.lock
+
+# Tailwind dependencies
+/node_modules/
+
+# Local IDE settings and LinkedIn profile export
+/.idea/
+/Jack Stockley | LinkedIn.pdf

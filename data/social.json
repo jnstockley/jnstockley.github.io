@@ -1,0 +1,14 @@
+{
+  "main": [
+    {
+      "name": "GitHub",
+      "icon": "fab fa-github",
+      "link": "https://github.com/jnstockley"
+    },
+    {
+      "name": "LinkedIn",
+      "icon": "fab fa-linkedin",
+      "link": "https://www.linkedin.com/in/jack-stockley/"
+    }
+  ]
+}

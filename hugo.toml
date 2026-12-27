@@ -1,25 +1,88 @@
-baseURL = 'https://jnstockley.github.io/'
-locale = 'en-us'
-title = 'Jack Stockley'
-theme = "nojs"
+baseURL = "https://jstockley.com/"
+title = "Jack Stockley"
+locale = "en-US"
+timeZone = "America/Chicago"
+disableKinds = ["taxonomy", "term"]
+enableRobotsTXT = true
 
-[menus]
-  [[menus.main]]
-    name = 'Home'
-    pageRef = '/'
-    weight = 1
+[outputs]
+home = ["HTML"]
 
-  [[menus.main]]
-    name = 'Projects'
-    pageRef = '/projects'
-    weight = 2
+[[menus.main]]
+name = "Home"
+identifier = "home"
+pageRef = "/"
+weight = 10
 
-  [[menus.main]]
-    name = 'Experience'
-    pageRef = '/experience'
-    weight = 3
+[[menus.main]]
+name = "Work"
+identifier = "work"
+pageRef = "/work"
+weight = 20
 
-  [[menus.main]]
-      name = 'Education'
-      pageRef = '/education'
-      weight = 3
+[[menus.main]]
+name = "Education"
+identifier = "education"
+pageRef = "/education"
+weight = 30
+
+[[menus.main]]
+name = "Projects"
+identifier = "projects"
+pageRef = "/projects"
+weight = 40
+
+[build.buildStats]
+enable = true
+
+[[build.cachebusters]]
+source = 'assets/notwatching/hugo_stats\.json'
+target = 'css'
+
+[[module.mounts]]
+source = "assets"
+target = "assets"
+
+[[module.mounts]]
+source = "hugo_stats.json"
+target = "assets/notwatching/hugo_stats.json"
+disableWatch = true
+
+[security.exec]
+allow = ["^go$", "^git$", "^node$", "^tailwindcss$"]
+
+[security.node.permissions]
+allowRead = ["."]
+allowAddons = ["tailwindcss"]
+allowChildProcess = ["tailwindcss"]
+allowWorker = ["tailwindcss"]
+
+[params]
+logo_text = "Jack Stockley"
+theme_switcher = true
+theme_default = "system"
+copyright = "© Jack Stockley"
+
+[params.search]
+enable = false
+
+[params.metadata]
+author = "Jack Stockley"
+description = "Jack Stockley, application developer at the University of Iowa. Explore my work in educational technology and my software projects."
+
+# Hugoplate concatenates both its eager and lazy asset bundles.
+[[params.plugins.css]]
+link = "plugins/font-awesome/v6/brands.css"
+lazy = true
+
+[[params.plugins.css]]
+link = "plugins/font-awesome/v6/solid.css"
+lazy = true
+
+[[params.plugins.css]]
+link = "plugins/font-awesome/v6/icons.css"
+lazy = true
+
+[[params.plugins.js]]
+link = "js/accordion.js"
+lazy = true

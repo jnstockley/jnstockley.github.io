@@ -1,0 +1,46 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigestsToSemver"],
+  "minimumReleaseAge": "7 days",
+  "minimumReleaseAgeBehaviour": "timestamp-required",
+  "minimumReleaseAgePackageManagerSync": true,
+  "internalChecksFilter": "strict",
+  "platformAutomerge": false,
+  "automergeType": "pr",
+  "automerge": true,
+  "major": {
+    "automerge": false
+  },
+  "vulnerabilityAlerts": {
+    "enabled": false
+  },
+  "npm": {
+    "lockFileMaintenance": {
+      "enabled": true,
+      "schedule": ["* * 1 * *"]
+    }
+  },
+  "packageRules": [
+    {
+      "description": "Require a new release tag for updates to pinned GitHub Actions",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["digest"],
+      "enabled": false
+    },
+    {
+      "description": "Track Hugo modules declared as indirect Go dependencies",
+      "matchManagers": ["gomod"],
+      "matchDepTypes": ["indirect"],
+      "enabled": true
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.github/workflows/hugo\\.yml$/"],
+      "matchStrings": ["\\bHUGO_VERSION:[ \\t]*(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
+      "depNameTemplate": "gohugoio/hugo",
+      "datasourceTemplate": "github-releases"
+    }
+  ]
+}

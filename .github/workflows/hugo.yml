@@ -50,6 +50,8 @@ jobs:
         run: |
           npm run build
           test -s public/index.html
+          grep -Eq '\.flex-col[[:space:]]*\{' public/css/style.*.css
+          grep -Eq '\.min-h-screen[[:space:]]*\{' public/css/style.*.css
           cmp static/.well-known/webfinger public/.well-known/webfinger
 
       - name: Upload GitHub Pages artifact

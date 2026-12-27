@@ -15,6 +15,5 @@ hugo.linux
 # Tailwind dependencies
 /node_modules/
 
-# Local IDE settings and LinkedIn profile export
-/.idea/
-/Jack Stockley | LinkedIn.pdf
+# Local IDE settings
+.idea/
